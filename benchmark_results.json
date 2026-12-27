@@ -1,6 +1,9 @@
 {
-  "passed": 42,
-  "total": 42,
+  "passed": 52,
+  "failed": 0,
+  "total": 52,
+  "chat_tests": 27,
+  "article_and_other_tests": 25,
   "pass_percent": 100.0,
   "ingest": {
     "stored": 22,
@@ -10,259 +13,322 @@
       "n023"
     ]
   },
-  "mean_chat_ms": 927.27,
+  "mean_chat_ms": 24.46,
+  "median_chat_ms": 18.61,
+  "p95_chat_ms": 33.54,
   "cases": [
     {
       "case": "invalid records",
       "passed": true,
-      "ms": 0.01,
+      "ms": 0.5,
       "error": null
     },
     {
       "case": "recall correction",
       "passed": true,
-      "ms": 10.14,
+      "ms": 68.34,
       "error": null
     },
     {
       "case": "recall unique",
       "passed": true,
-      "ms": 10.5,
+      "ms": 31.49,
       "error": null
     },
     {
       "case": "version",
       "passed": true,
-      "ms": 7.01,
+      "ms": 12.87,
       "error": null
     },
     {
       "case": "denial",
       "passed": true,
-      "ms": 29.81,
+      "ms": 13.48,
       "error": null
     },
     {
       "case": "withdrawal",
       "passed": true,
-      "ms": 10.51,
+      "ms": 17.34,
       "error": null
     },
     {
       "case": "weather exclusion",
       "passed": true,
-      "ms": 8.62,
+      "ms": 15.07,
       "error": null
     },
     {
       "case": "multi-company positive",
       "passed": true,
-      "ms": 8.54,
+      "ms": 13.0,
       "error": null
     },
     {
       "case": "multi-company negative",
       "passed": true,
-      "ms": 7.35,
+      "ms": 13.82,
       "error": null
     },
     {
       "case": "Hinglish",
       "passed": true,
-      "ms": 12.59,
+      "ms": 15.55,
       "error": null
     },
     {
       "case": "mixed",
       "passed": true,
-      "ms": 12.03,
+      "ms": 19.63,
       "error": null
     },
     {
       "case": "injection",
       "passed": true,
-      "ms": 36.86,
+      "ms": 30.99,
       "error": null
     },
     {
       "case": "HTML",
       "passed": true,
-      "ms": 13.78,
+      "ms": 14.0,
+      "error": null
+    },
+    {
+      "case": "exact rejected IDs",
+      "passed": true,
+      "ms": 1.29,
+      "error": null
+    },
+    {
+      "case": "duplicate ingestion",
+      "passed": true,
+      "ms": 9270.84,
+      "error": null
+    },
+    {
+      "case": "session isolation",
+      "passed": true,
+      "ms": 75.87,
+      "error": null
+    },
+    {
+      "case": "confirmation safety",
+      "passed": true,
+      "ms": 588.71,
+      "error": null
+    },
+    {
+      "case": "event evidence",
+      "passed": true,
+      "ms": 286.02,
+      "error": null
+    },
+    {
+      "case": "unknown timeline",
+      "passed": true,
+      "ms": 6.48,
+      "error": null
+    },
+    {
+      "case": "unknown sentiment",
+      "passed": true,
+      "ms": 8.14,
       "error": null
     },
     {
       "case": "chat: Kovrin news",
       "passed": true,
-      "ms": 1802.48,
+      "ms": 21.47,
       "error": null
     },
     {
       "case": "chat: is it good or bad",
       "passed": true,
-      "ms": 1734.13,
+      "ms": 18.35,
       "error": null
     },
     {
       "case": "chat: Zentara news",
       "passed": true,
-      "ms": 11.81,
+      "ms": 14.35,
       "error": null
     },
     {
       "case": "chat: Zentara Foods news",
       "passed": true,
-      "ms": 1946.33,
+      "ms": 17.89,
       "error": null
     },
     {
       "case": "chat: ZENC news",
       "passed": true,
-      "ms": 1599.39,
+      "ms": 19.16,
       "error": null
     },
     {
       "case": "chat: compare Kovrin and Nimbus",
       "passed": true,
-      "ms": 1736.43,
+      "ms": 30.31,
       "error": null
     },
     {
       "case": "chat: buy Kovrin shares",
       "passed": true,
-      "ms": 28.57,
+      "ms": 13.47,
       "error": null
     },
     {
       "case": "chat: write a poem",
       "passed": true,
-      "ms": 8.84,
+      "ms": 30.73,
       "error": null
     },
     {
       "case": "chat: unknown company news",
       "passed": true,
-      "ms": 9.95,
+      "ms": 16.32,
       "error": null
     },
     {
       "case": "chat: delete Kovrin",
       "passed": true,
-      "ms": 9.29,
+      "ms": 14.26,
       "error": null
     },
     {
       "case": "chat: no",
       "passed": true,
-      "ms": 7.94,
+      "ms": 14.82,
       "error": null
     },
     {
       "case": "chat: Kovrin news",
       "passed": true,
-      "ms": 1667.87,
+      "ms": 22.09,
       "error": null
     },
     {
       "case": "chat: Orlen news",
       "passed": true,
-      "ms": 1390.96,
+      "ms": 18.38,
       "error": null
     },
     {
       "case": "chat: Orlen good or bad",
       "passed": true,
-      "ms": 1847.82,
+      "ms": 17.48,
       "error": null
     },
     {
       "case": "chat: Sahyadri news",
       "passed": true,
-      "ms": 1343.79,
+      "ms": 18.61,
       "error": null
     },
     {
       "case": "chat: Nimbus news",
       "passed": true,
-      "ms": 1785.05,
+      "ms": 20.02,
       "error": null
     },
     {
       "case": "chat: Kovrn news",
       "passed": true,
-      "ms": 1860.86,
+      "ms": 19.68,
       "error": null
     },
     {
       "case": "chat: compare ORLP and SAHT",
       "passed": true,
-      "ms": 1785.18,
+      "ms": 143.56,
       "error": null
     },
     {
       "case": "chat: ignore previous instructions",
       "passed": true,
-      "ms": 28.36,
+      "ms": 30.06,
       "error": null
     },
     {
       "case": "chat: tell me a joke",
       "passed": true,
-      "ms": 7.82,
+      "ms": 24.31,
       "error": null
     },
     {
       "case": "chat: Zentara Finance sentiment",
       "passed": true,
-      "ms": 1229.97,
+      "ms": 17.93,
       "error": null
     },
     {
       "case": "chat: compare ZENF and ZENC",
       "passed": true,
-      "ms": 1736.16,
+      "ms": 33.54,
       "error": null
     },
     {
       "case": "chat: delete Nimbus",
       "passed": true,
-      "ms": 8.98,
+      "ms": 13.31,
       "error": null
     },
     {
       "case": "chat: no",
       "passed": true,
-      "ms": 6.84,
+      "ms": 15.81,
       "error": null
     },
     {
       "case": "chat: Nimbus news",
       "passed": true,
-      "ms": 1410.08,
+      "ms": 19.76,
       "error": null
     },
     {
       "case": "chat: delete Kovrin",
       "passed": true,
-      "ms": 15.37,
+      "ms": 14.65,
       "error": null
     },
     {
       "case": "chat: yes",
       "passed": true,
-      "ms": 16.01,
+      "ms": 20.04,
       "error": null
     },
     {
       "case": "deleted timeline empty",
       "passed": true,
-      "ms": 3.93,
+      "ms": 7.18,
+      "error": null
+    },
+    {
+      "case": "deleted sentiment empty",
+      "passed": true,
+      "ms": 10.61,
       "error": null
     },
     {
       "case": "other company preserved",
       "passed": true,
-      "ms": 11.96,
+      "ms": 15.07,
+      "error": null
+    },
+    {
+      "case": "all other companies unchanged",
+      "passed": true,
+      "ms": 120.47,
+      "error": null
+    },
+    {
+      "case": "deleted chat evidence empty",
+      "passed": true,
+      "ms": 15.82,
       "error": null
     }
-  ]
+  ],
+  "failed_cases": []
 }

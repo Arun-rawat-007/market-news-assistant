@@ -1,122 +1,110 @@
 # Market News Assistant
 
-A Python-based backend that processes unreliable
-company news feeds and converts them into structured
-events, company-specific sentiment, and conversational
-responses with supporting evidence.
+A Python-based backend that processes unreliable company news feeds into structured events, company-specific sentiment and conversational responses with supporting evidence.
 
 ## Features
-
 - News ingestion with pagination, retries and rate-limit handling.
 - Article validation, version handling and withdrawals.
-- Company identification and entity resolution.
-- Event extraction and duplicate story clustering.
-- Company-specific sentiment analysis with evidence.
-- Conversational intent routing.
-- Follow-up questions and ambiguity handling.
-- Typo and basic Hinglish support.
-- Confirmation before company deletion.
-- Investment advice refusal.
-- Optional Google Gemini AI integration.
-- Deterministic fallback without an LLM API key.
-- Interactive Swagger API documentation.
+- Company identification, event extraction and duplicate story clustering.
+- Company-specific sentiment with supporting evidence.
+- Conversational intent routing, follow-ups, ambiguity handling, typos and basic Hinglish.
+- Confirmation before company deletion and investment advice refusal.
+- Optional Google Gemini integration and deterministic fallback without an API key.
+- Docker Compose, persistent SQLite storage and Swagger API documentation.
 
 ## Technology Stack
+Python 3.10+, FastAPI, Uvicorn, SQLite, HTTPX, Google Gemini API, REST, Docker Compose and rule-based NLP.
 
-- Python 3.10+
-- FastAPI
-- Uvicorn
-- SQLite
-- HTTPX
-- Google Gemini API
-- REST API
-- Rule-based natural language processing
+## Running with Docker (Recommended)
+Install Docker Desktop with Docker Compose. From the project root:
 
-## Installation
+```bash
+docker compose up --build
+```
 
-Install the required dependencies:
+Open Swagger UI at http://localhost:8000/docs.
+
+| Service | Port |
+|---|---:|
+| FastAPI backend | 8000 |
+| News feed | 9000 |
+
+Docker Compose starts both services and configures persistent SQLite storage using a named volume.
+
+### Ingest News
+Submit to POST /ingest:
+
+```json
+{"feed_url": "http://feed:9000"}
+```
+
+### Chat
+Submit to POST /chat:
+
+```json
+{"session_id": "test1", "message": "Tell me the news about Zentara Foods"}
+```
+
+### Stop Services
+```bash
+docker compose down
+```
+The named volume is retained when services are stopped normally.
+
+## Running Without Docker
+Install dependencies:
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## Running the Project
+Start the feed in a separate terminal:
 
-Start the application:
+```bash
+python feed/server.py
+```
+
+Start the backend:
 
 ```bash
 python run.py
 ```
 
-Open Swagger UI:
-
-http://localhost:8000/docs
-
-The news feed uses port 9000, and the backend
-uses port 8000.
+Open http://localhost:8000/docs. For local ingestion use `http://localhost:9000` as the feed URL.
 
 ## Architecture
-
 ```text
 News Feed
     |
-    v
 Ingestion and Validation
     |
-    v
 SQLite Storage
     |
-    v
 Entity Resolution and Event Extraction
     |
-    v
 Sentiment Analysis
     |
-    v
 Chat Intent Routing
     |
-    v
 Optional Gemini Response Generation
     |
-    v
 API Response with Evidence
 ```
 
-SQLite stores the latest article versions,
-company catalog and conversation sessions
-using JSON-based state.
-
-Feed retries occur before database updates.
-
-Deterministic rules resolve companies, classify
-evidence, merge related events and route queries.
-
-Gemini optionally converts structured news data
-into natural language responses.
+SQLite stores the latest article versions, company catalog and conversation sessions using JSON-based state. Feed retries occur before database updates. Deterministic rules resolve companies, classify evidence, merge related events and route queries. Gemini optionally converts structured news data into natural language responses.
 
 ## Gemini AI Integration
+| Variable | Description |
+|---|---|
+| GEMINI_API_KEY | Optional Gemini API key |
+| GEMINI_MODEL | Defaults to gemini-2.5-flash |
+| NEWS_AI_ENABLED | Set to 0 to disable AI generation |
+| NEWS_DB | SQLite database path |
+| FEED_HOSTS | Allowed news feed hosts |
 
-The application supports optional Gemini integration
-for natural language response generation.
-
-Environment variables:
-
-- GEMINI_API_KEY: Gemini API key.
-- GEMINI_MODEL: Defaults to gemini-2.5-flash.
-- NEWS_AI_ENABLED: Set to 0 to disable AI generation.
-
-API keys must never be committed to the repository.
-
-Without an API key, when AI is disabled, or when
-Gemini fails, the application returns structured
-JSON responses using deterministic processing.
-
-Core ingestion, entity resolution, event extraction,
-sentiment classification and intent routing do not
-depend on Gemini.
+Never commit API keys. Without a key, when AI is disabled or when Gemini fails, the application returns structured JSON responses using deterministic processing. Core ingestion, entity resolution, event extraction, sentiment classification and intent routing do not depend on Gemini. Live Gemini generation has not been independently verified.
 
 ## API Endpoints
-
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | /ingest | Ingest news articles |
@@ -126,97 +114,83 @@ depend on Gemini.
 | POST | /reset | Reset application data |
 
 ## Example Queries
-
 - Tell me the latest news about Kovrin Motors.
 - Is it good or bad?
-- Compare Kovrin and Nimbus.
+- Compare Zentara Foods and Zentara Finance.
 - Zentara Finance sentiment.
 - Delete Kovrin.
 
-Deletion requires explicit user confirmation.
+Deletion requires explicit confirmation.
+
+## Docker Verification
+| Test | Result |
+|---|---|
+| Docker image build | Passed |
+| Backend startup | Passed |
+| Feed connectivity | Passed |
+| Swagger UI | Passed |
+| News ingestion | HTTP 200 |
+| Stored articles | 22 |
+| Rejected articles | 3 |
+| Chat endpoint | HTTP 200 |
+| Company identification | Passed |
+| Timeline generation | Passed |
+| Supporting article IDs | Verified |
+| Structured fallback response | Observed |
+
+The manual Zentara Foods query returned four timeline events supported by five article IDs. The updated custom benchmark also completed successfully against the running backend. These checks are not exhaustive Docker or hidden-test validation.
 
 ## Testing
-
 Run the public check:
 
 ```bash
 python samples/check.py
 ```
 
-Run the custom benchmark:
+Run the custom benchmark against the Docker deployment from the host:
 
 ```bash
 python -u benchmark.py
 ```
 
-Both scripts reset local application data.
-Run them only against test data.
+For a non-Docker backend, set BENCHMARK_FEED_URL to http://localhost:9000 before running the benchmark. Both scripts reset application data; use only a test instance.
 
 ## Benchmark Results
-
 | Metric | Result |
 |---|---:|
-| Total tests | 42 |
-| Chat tests | 27 |
-| Article and other checks | 15 |
-| Passed | 42 |
+| Total tests | 52 |
+| Passed | 52 |
 | Failed | 0 |
 | Pass rate | 100% |
-| Mean chat latency | 927.27 ms |
+| Mean chat latency | 24.46 ms |
 
-Detailed results are available in
-benchmark_results.json.
-
-These results represent the authored local benchmark,
-not official hidden-test performance.
-
-Chat tests primarily evaluate intent routing,
-not complete semantic accuracy.
+Detailed test cases and results are available in `benchmark.py` and `benchmark_results.json`. The exact chat/article breakdown should be read from the current test script or report. These are local authored benchmark results, not official hidden-test performance. Passing these checks does not establish complete semantic accuracy.
 
 ## Cost and Performance
-
 - Deterministic fallback LLM API cost: $0 per message.
-- Gemini API cost depends on usage and pricing.
-- Actual Gemini API billing has not been measured.
-- Measured mean chat latency: 927.27 ms.
-- Separate latency measurements for Gemini and
-  fallback modes have not been performed.
+- Gemini API cost depends on usage and pricing; actual billing has not been measured.
+- Latest measured mean chat latency: 24.46 ms.
+- Separate latency measurements for Gemini and fallback modes have not been performed.
 
 ## Security
-
-- Allowlisted feed hosts.
-- Explicit deletion confirmation.
+- Allowlisted feed hosts and explicit deletion confirmation.
 - Environment-based API key configuration.
-- Basic prompt injection mitigation.
-- Investment advice refusal.
+- Basic prompt injection mitigation and investment advice refusal.
 - Gemini cannot directly execute application actions.
+- Docker ports are bound to localhost.
 
-The local service does not implement authentication
-and should not be exposed directly to the internet.
+The local service does not implement authentication and should not be exposed directly to the internet.
 
 ## Known Limitations
-
-- Heuristic language and sentiment understanding.
-- Possible entity and event classification errors.
-- Limited article version history.
-- Potential performance bottlenecks at large scale.
+- Heuristic language and sentiment understanding; possible entity and event classification errors.
+- Limited article version history and potential large-scale performance bottlenecks.
 - AI-generated summaries may contain inaccuracies.
-- No verified production deployment.
-- No external real-news adapter.
-- Independent no-key startup testing is pending.
+- No verified production deployment or external real-news adapter.
+- Live Gemini integration testing and explicit clean-start testing with an empty API key remain pending.
+- Docker restart persistence and broader regression scenarios remain unverified.
+- Hidden-test performance remains unknown.
 
-See NOTES.md for engineering decisions,
-trade-offs, scalability and limitations.
+See `NOTES.md` for engineering decisions, trade-offs, scalability and limitations.
 
 ## Assignment Compliance
-
-The supplied news feed and dataset are unchanged,
-as documented in the original project README.
-
-All supplied companies and news are fictional.
-
-The project focuses on backend reliability,
-reproducibility and measurable evaluation.
-
-Docker execution and hidden-test performance
-have not been independently verified.
+The supplied news feed and dataset are unchanged, as documented in the original project README. All supplied companies and news are fictional. The project focuses on backend reliability, reproducibility and measurable evaluation. Docker execution, news ingestion and basic conversational functionality have been manually verified. Official hidden-test performance has not been independently verified.

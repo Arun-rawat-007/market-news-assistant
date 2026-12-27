@@ -1,0 +1,23 @@
+services:
+  backend:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      NEWS_DB: /data/news.sqlite
+    volumes:
+      - news_data:/data
+    depends_on:
+      - feed
+
+  feed:
+    build: .
+    volumes:
+      - ./feed:/app/feed:ro
+    command: ["python", "feed/server.py"]
+    ports:
+      - "127.0.0.1:9000:9000"
+
+volumes:
+  news_data:
